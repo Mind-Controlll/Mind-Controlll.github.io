@@ -8,10 +8,27 @@
 #import "metadata.typ": metadata
 #import "byline.typ": template-byline
 
+/// Inline static SVG brand mark matching the 3D Tensor-Octahedron Hero sculpture
+#let brand-mark-svg() = {
+  html.elem(
+    "svg",
+    attrs: (
+      class: "site-brand-mark",
+      viewBox: "0 0 64 64",
+      fill: "none",
+      "aria-hidden": "true",
+    ),
+    {
+      html.elem("polygon", attrs: (class: "bm-top", points: "32,6 54,19 46,23.5 32,15.5 18,23.5 10,19"))
+      html.elem("polygon", attrs: (class: "bm-left", points: "10,19 18,23.5 18,40.5 32,48.5 32,58 10,45"))
+      html.elem("polygon", attrs: (class: "bm-right", points: "54,19 54,45 32,58 32,48.5 46,40.5 46,23.5"))
+      html.elem("polygon", attrs: (class: "bm-core", points: "32,19 43,32 32,45 21,32"))
+      html.elem("polygon", attrs: (class: "bm-glint", points: "32,19 43,32 32,32"))
+    },
+  )
+}
+
 /// The main wrapper function of Tufted Blog Template.
-///
-/// Used to generate a complete HTML page structure,
-/// including SEO metadata, CSS/JS resource loading, and header and footer layout.
 #let tufted-web(
   header-links: (:),
 
@@ -62,12 +79,13 @@
     }
   }
 
+  let page-path = sys.inputs.at("page-path", default: "")
+
   html.html(
     lang: lang,
     {
       // Head
       html.head({
-        // All metadata
         metadata(
           title: title,
           author: author,
@@ -90,17 +108,19 @@
           html.link(rel: "stylesheet", href: versioned-asset(css-link))
         }
 
-        // load JS scripts
-        let base-js = (
+        // Theme script runs early to prevent FOUC
+        html.script(src: versioned-asset("/assets/theme-toggle.js"))
+
+        // Non-blocking deferred scripts
+        let deferred-js = (
           "/assets/code-blocks.js",
           "/assets/format-headings.js",
-          "/assets/theme-toggle.js",
           "/assets/marginnote-toggle.js",
           "/assets/toc.js",
           "/assets/back-to-top.js",
         )
-        for (js-src) in (base-js + js-scripts).dedup() {
-          html.script(src: versioned-asset(js-src))
+        for (js-src) in (deferred-js + js-scripts).dedup() {
+          html.elem("script", attrs: (src: versioned-asset(js-src), defer: ""))
         }
       })
 
@@ -110,44 +130,69 @@
         html.header(
           class: "site-header site-masthead",
           {
-            if header-elements.len() > 0 {
-              html.div(
-                class: "site-header-text",
-                {
-                  for (i, element) in header-elements.enumerate() {
-                    html.span(class: "site-header-line", element)
-                    if i < header-elements.len() - 1 {
-                      " "
-                    }
-                  }
-                },
-              )
-            }
+            html.div(
+              class: "site-masthead-inner",
+              {
+                html.div(
+                  class: "site-brand-wrap",
+                  {
+                    html.a(
+                      class: "site-brand",
+                      href: "/",
+                      {
+                        html.div(class: "site-brand-icon", brand-mark-svg())
+                        if header-elements.len() > 0 {
+                          html.div(
+                            class: "site-brand-name",
+                            {
+                              for (i, element) in header-elements.enumerate() {
+                                element
+                                if i < header-elements.len() - 1 {
+                                  " "
+                                }
+                              }
+                            },
+                          )
+                        } else if website-title != "" {
+                          html.div(class: "site-brand-name", website-title)
+                        }
+                      },
+                    )
+                  },
+                )
 
-            if header-elements.len() > 0 and header-links != none {
-              html.div(class: "site-header-divider", [])
-            }
-
-            if header-links != none {
-              html.nav(
-                class: "site-nav",
-                {
-                  for (href, title) in header-links {
-                    html.a(href: href, title)
-                  }
-                  html.elem(
-                    "button",
-                    attrs: (
-                      id: "theme-toggle",
-                      class: "theme-toggle-btn",
-                      type: "button",
-                      aria-label: "Toggle theme",
-                    ),
-                    "",
+                if header-links != none {
+                  html.nav(
+                    class: "site-nav",
+                    {
+                      for (href, nav-title) in header-links {
+                        let clean-nav = href.trim("/")
+                        let is-active = if clean-nav == "" {
+                          page-path == "" or page-path == "/"
+                        } else {
+                          page-path == clean-nav or page-path.starts-with(clean-nav + "/")
+                        }
+                        if is-active {
+                          html.a(href: href, class: "is-active", nav-title)
+                        } else {
+                          html.a(href: href, nav-title)
+                        }
+                      }
+                      html.elem(
+                        "button",
+                        attrs: (
+                          id: "theme-toggle",
+                          class: "theme-toggle-btn",
+                          type: "button",
+                          "aria-label": "切换主题",
+                        ),
+                        "",
+                      )
+                    },
                   )
-                },
-              )
-            }
+                }
+              },
+            )
           },
         )
 
@@ -157,14 +202,16 @@
         )
 
         // Custom footer elements
-        html.footer({
-          for (i, element) in footer-elements.enumerate() {
-            element
-            if i < footer-elements.len() - 1 {
-              html.br()
-            }
-          }
-        })
+        html.footer(
+          html.div(
+            class: "site-footer-inner",
+            {
+              for (i, element) in footer-elements.enumerate() {
+                html.span(class: "site-footer-item", element)
+              }
+            },
+          ),
+        )
       })
     },
   )

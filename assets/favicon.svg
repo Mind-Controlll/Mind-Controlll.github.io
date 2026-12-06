@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #faf9f5; }
+    .k1 { fill: #181818; }
+    .k2 { fill: #585e6a; }
+    .k3 { fill: #c0c4cc; }
+    .ac { fill: #a00000; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141518; }
+      .k1 { fill: #e4e4de; }
+      .k2 { fill: #8c92a0; }
+      .k3 { fill: #454a56; }
+      .ac { fill: #e85a42; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="12"/>
+  <g transform="translate(6.4 6.4) scale(0.8)">
+    <polygon class="k3" points="32,6 54,19 46,23.5 32,15.5 18,23.5 10,19"/>
+    <polygon class="k2" points="10,19 18,23.5 18,40.5 32,48.5 32,58 10,45"/>
+    <polygon class="k1" points="54,19 54,45 32,58 32,48.5 46,40.5 46,23.5"/>
+    <polygon class="ac" points="32,19 43,32 32,45 21,32"/>
+    <polygon points="32,19 43,32 32,32" fill="#ffffff" fill-opacity="0.32"/>
+  </g>
+</svg>

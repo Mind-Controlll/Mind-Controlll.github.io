@@ -1,7 +1,7 @@
 #import "../index.typ": template, tufted
 #show: template.with(
   title: "Blog",
-  description: "Mind-Controlll 的博客文章列表。",
+  description: "Mind_Controlll 的博客文章列表。",
 )
 
 = 博客 / Blog
@@ -11,9 +11,9 @@
 == 2026
 
 #tufted.blog-entry(
-  date: datetime(year: 2026, month: 5, day: 26),
+  date: datetime(year: 2026, month: 6, day: 16),
   path: "2026-06-16-CS50/",
-  title: "Havard CS50X 公开课",
+  title: "Harvard CS50X 公开课",
 )
 
 #tufted.blog-entry(

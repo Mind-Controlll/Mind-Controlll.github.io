@@ -1,8 +1,9 @@
 #import "../../index.typ": template, tufted
 #show: template.with(
   title: "Harvard CS50X 公开课",
-  description: " 计算机导论",
+  description: "哈佛计算机科学通识课总览与每周笔记目录。",
   date: datetime(year: 2026, month: 6, day: 16),
+  tags: ("CS50x",),
 )
 
 == 介绍
@@ -13,5 +14,8 @@
 == 目录
 
 - #link("/Blog/2026-06-16-CS50/Week0_Scratch/")[Week0_Scratch]
-
 - #link("/Blog/2026-06-16-CS50/Week1_C/")[Week1_C]
+- #link("/Blog/2026-06-16-CS50/Week2_Arrays/")[Week2_Arrays]
+- #link("/Blog/2026-06-16-CS50/Week3_Algorithms/")[Week3_Algorithms]
+- #link("/Blog/2026-06-16-CS50/Week4_Memory/")[Week4_Memory]
+- #link("/Blog/2026-06-16-CS50/Week5_Data_Structures/")[Week5_Data_Structures]

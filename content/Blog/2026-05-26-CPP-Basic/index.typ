@@ -1,8 +1,9 @@
 #import "../../index.typ": template, tufted
 #show: template.with(
-  title: "c++ 基础",
-  description: "从零学习 c++ ",
+  title: "C++ 基础",
+  description: "从零学习 C++ 系列的参考资料与章节目录。",
   date: datetime(year: 2026, month: 5, day: 26),
+  tags: ("C++",),
 )
 
 == 介绍

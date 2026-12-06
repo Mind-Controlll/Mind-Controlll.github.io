@@ -1,7 +1,7 @@
 #import "../index.typ": template, tufted
 #show: template.with(
   title: "Entry",
-  description: "Mind-Controlll 的随笔、杂项和站点维护记录入口。",
+  description: "Mind_Controlll 的随笔、杂项和站点维护记录入口。",
 )
 
 = 随笔 / Entry
@@ -11,7 +11,7 @@
 == 站点维护
 
 - #link("/Entry/site-config/")[网站配置]：全局配置、导航、目录映射和元信息。
-- #link("/Entry/writing-with-typst/")[Typst 写作速览]：目前这个博客支持的基础写法。
+- #link("/Entry/writing-with-typst/")[Typst 插件与建站语法速查]：本站用到的 Typst 工具链、插件/包以及实际使用过的全部语法。
 - #link("/Entry/github-deploy/")[GitHub Pages 部署]：如何发布和排查部署问题。
 - #link("/Entry/custom-styling/")[自定义样式]：CSS、主题和静态资源管理。
 

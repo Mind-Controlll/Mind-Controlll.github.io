@@ -3,6 +3,7 @@
   title: "Typst 基础语法学习",
   description: "这里主要参考了小蓝书和 Typst 官方文档，使用的是 VS Code + Tinymist 插件。",
   date: datetime(year: 2026, month: 5, day: 18),
+  tags: ("Typst",),
 )
 
 = Typst 基础语法学习

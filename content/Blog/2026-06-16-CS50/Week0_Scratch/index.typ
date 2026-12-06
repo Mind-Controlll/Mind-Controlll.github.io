@@ -1,7 +1,7 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
-  title: "Scratch",
-  description: "CS50x (2026 version)",
+  title: "CS50x Week 0 · Scratch",
+  description: "计算机科学导论：二进制、ASCII/Unicode、RGB、算法与伪代码及作业提交流程。",
   date: datetime(year: 2026, month: 6, day: 16),
   tags: ("CS50x",),
 )

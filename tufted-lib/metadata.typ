@@ -6,6 +6,7 @@
   canonical-url: none,
   image-path: none,
   page-path: none,
+  website-title: "",
 ) = {
   // Process Absolute image path
   let og-image = if image-path == none {
@@ -25,8 +26,18 @@
     "article"
   }
 
+  let resolved-title = if (title == "" or title == "Home") and website-title != "" {
+    website-title
+  } else if title != "" and website-title != "" and title != website-title {
+    title + " · " + website-title
+  } else if title != "" {
+    title
+  } else {
+    website-title
+  }
+
   // Open Graph
-  html.elem("meta", attrs: (property: "og:title", content: title))
+  html.elem("meta", attrs: (property: "og:title", content: resolved-title))
   html.elem("meta", attrs: (property: "og:type", content: auto-og-type))
 
   if description != none {
@@ -55,17 +66,6 @@
 }
 
 /// Generate complete page metadata, including basic meta tags, SEO tags, and RSS feed links
-///
-/// args：
-/// - title: page title
-/// - author: author name
-/// - description: page description
-/// - lang: website language
-/// - date: publication date (datetime or string)
-/// - website-title: website title (for RSS feed)
-/// - website-url: website URL (for SEO and RSS feed)
-/// - image-path: page image path (for Open Graph)
-/// - feed-dir: RSS feed directory configuration
 #let metadata(
   title: "",
   author: none,
@@ -82,16 +82,29 @@
   html.meta(name: "viewport", content: "width=device-width, initial-scale=1")
   html.meta(name: "generator", content: "Typst")
 
-  // Page title and favicon
-  let page-title = if title != "" {
-    title
-  } else if website-title != "" {
+  // Page title
+  let page-title = if (title == "" or title == "Home") and website-title != "" {
     website-title
+  } else if title != "" and website-title != "" and title != website-title {
+    title + " · " + website-title
+  } else if title != "" {
+    title
   } else {
     "Untitled Page"
   }
   html.title(page-title)
-  html.link(rel: "icon", href: "/assets/favicon.ico")
+
+  // Modern favicons & touch icon
+  html.link(rel: "icon", href: "/assets/favicon.svg", type: "image/svg+xml")
+  html.elem("link", attrs: (rel: "icon", href: "/assets/favicon.ico", sizes: "32x32"))
+  html.elem("link", attrs: (rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png"))
+
+  // Preconnect & non-blocking webfont links
+  html.elem("link", attrs: (rel: "preconnect", href: "https://cdn.jsdelivr.net", crossorigin: ""))
+  html.link(rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css")
+  html.link(rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css")
+  html.link(rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css")
+  html.link(rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css")
 
   // Date
   if type(date) == datetime {
@@ -111,7 +124,7 @@
     )
   }
 
-  // Link
+  // Canonical URL
   let page-path = sys.inputs.at("page-path", default: none)
 
   let canonical-url = if website-url != none and page-path != none {
@@ -139,5 +152,6 @@
     image-path: image-path,
     page-path: page-path,
     canonical-url: canonical-url,
+    website-title: website-title,
   )
 }

@@ -3,24 +3,24 @@
 #let template = tufted.tufted-web.with(
   header-links: (
     "/": "Home",
-    "/Entry/": "Entry",
     "/Blog/": "Blog",
+    "/Entry/": "Entry",
     "/CV/": "CV",
   ),
 
-  website-title: "Mind-Controlll 的学习记录",
-  author: "Mind-Controlll",
-  description: "一个从材料专业转向计算机学习的个人记录站。",
+  website-title: "Mind_Controlll的博客",
+  author: "Mind_Controlll",
+  description: "Mind_Controlll 的个人博客。",
   website-url: "https://mind-controlll.github.io",
   lang: "zh",
-  image-path: "/assets/images/johnny.PNG",
+  image-path: "/assets/images/og-image.png",
   feed-dir: ("/Blog/",),
 
   header-elements: (
-    [你好 Ciallo～(∠・ω< )⌒☆],
+    [Mind_Controlll],
   ),
   footer-elements: (
-    "© 2026 Mind-Controlll.",
+    [© 2026 Mind_Controlll · #link("/feed.xml")[RSS]],
     [Powered by #link("https://github.com/Yousa-Mirage/Tufted-Blog-Template")[Tufted-Blog-Template]],
   ),
 )

@@ -1,8 +1,8 @@
 #import "../../../index.typ": template, tufted
 #import "@preview/theorion:0.6.0": *
 #show: template.with(
-  title: "作用域和存储空间",
-  description: "从零学习 c++ ",
+  title: "C++ 02 · 作用域和存储空间",
+  description: "变量计算、ASCII、基本与复合类型、sizeof/strlen、四种类型转换及内存分区。",
   date: datetime(year: 2026, month: 5, day: 28),
   tags: ("C++",),
 )
