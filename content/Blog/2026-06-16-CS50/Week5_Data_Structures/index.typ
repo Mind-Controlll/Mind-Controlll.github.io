@@ -3,6 +3,7 @@
   title: "CS50x Week 5 · Data Structures",
   description: "抽象数据类型（栈与队列）、动态数组与链表、二叉树、哈希表、字典树（Trie）与 Problem Set 5 题解。",
   date: datetime(year: 2026, month: 7, day: 30),
+  category: "CS Courses",
   tags: ("CS50x",),
 )
 

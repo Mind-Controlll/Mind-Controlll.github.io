@@ -1,5 +1,6 @@
 /**
- * Handles homepage editorial index row navigation and clean underline topic filtering.
+ * Handles homepage editorial index row navigation and macro-category filtering
+ * while preserving granular per-post tags on each entry.
  */
 (() => {
 	const isTextSelectionActive = () => {
@@ -23,57 +24,62 @@
 		});
 	};
 
-	const installTagFilter = () => {
+	const installCategoryFilter = () => {
 		const filterBar = document.querySelector(".posts-filter-tabs");
 		const rows = Array.from(document.querySelectorAll(".posts-list .post-row[data-post-url]"));
 		if (!filterBar || rows.length === 0) return;
 
-		const tabs = Array.from(filterBar.querySelectorAll(".filter-tab[data-filter-tag]"));
+		const tabs = Array.from(filterBar.querySelectorAll(".filter-tab[data-filter-category]"));
 		const statusEl = document.getElementById("posts-filter-status");
+		const emptyEl = document.getElementById("posts-empty-state");
 		const totalCount = rows.length;
-		let activeTag = "";
+		let activeCategory = "";
 
-		const applyFilter = (nextTag) => {
-			activeTag = nextTag || "";
+		const applyFilter = (nextCategory) => {
+			activeCategory = nextCategory || "";
 			let visibleCount = 0;
 
 			rows.forEach((row) => {
-				const raw = row.getAttribute("data-tags") || "";
-				const tags = raw ? raw.split("|") : [];
-				const matches = !activeTag || tags.includes(activeTag);
+				const rowCat = row.getAttribute("data-category") || "";
+				const matches = !activeCategory || rowCat === activeCategory;
 				row.hidden = !matches;
 				if (matches) visibleCount += 1;
 			});
 
 			tabs.forEach((tab) => {
-				const tabTag = tab.getAttribute("data-filter-tag") || "";
-				const isActive = tabTag === activeTag;
+				const tabCat = tab.getAttribute("data-filter-category") || "";
+				const isActive = tabCat === activeCategory;
 				tab.classList.toggle("is-active", isActive);
 				tab.setAttribute("aria-pressed", isActive ? "true" : "false");
 			});
 
+			if (emptyEl) {
+				emptyEl.hidden = visibleCount > 0;
+			}
+
 			if (statusEl) {
-				statusEl.textContent = activeTag
-					? `${visibleCount} / ${totalCount} 篇 · ${activeTag}`
+				statusEl.textContent = activeCategory
+					? `${visibleCount} / ${totalCount} 篇 · ${activeCategory}`
 					: `${totalCount} 篇`;
 			}
 		};
 
 		tabs.forEach((tab) => {
 			tab.addEventListener("click", () => {
-				const targetTag = tab.getAttribute("data-filter-tag") || "";
-				applyFilter(targetTag && targetTag === activeTag ? "" : targetTag);
+				const targetCat = tab.getAttribute("data-filter-category") || "";
+				applyFilter(targetCat && targetCat === activeCategory ? "" : targetCat);
 			});
 		});
 
-		const initialTag = new URLSearchParams(window.location.search).get("tag");
-		if (initialTag && tabs.some((t) => t.getAttribute("data-filter-tag") === initialTag)) {
-			applyFilter(initialTag);
+		const params = new URLSearchParams(window.location.search);
+		const initialCat = params.get("category");
+		if (initialCat && tabs.some((t) => t.getAttribute("data-filter-category") === initialCat)) {
+			applyFilter(initialCat);
 		}
 	};
 
 	document.addEventListener("DOMContentLoaded", () => {
 		installRowClick();
-		installTagFilter();
+		installCategoryFilter();
 	});
 })();

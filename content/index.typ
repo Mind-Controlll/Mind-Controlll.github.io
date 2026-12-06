@@ -1,16 +1,18 @@
 #import "../config.typ": template, tufted
-#import "_generated/recent-posts.typ": recent-posts
+#import "_generated/recent-posts.typ": homepage-categories, recent-posts
 
 #let render-post-row(post) = {
   let tags = post.at("tags", default: ())
   let tags-attr = tags.join("|")
   let tag-label = if tags.len() > 0 { tags.join(" · ") } else { "" }
+  let category = post.at("category", default: "")
 
   html.elem(
     "div",
     attrs: (
       class: "post-row",
       "data-post-url": post.at("url"),
+      "data-category": category,
       "data-tags": tags-attr,
     ),
     {
@@ -40,14 +42,6 @@
 
 #let visible-count = calc.min(20, recent-posts.len())
 #let visible-posts = recent-posts.slice(0, visible-count)
-#let all-tags = ()
-#for post in visible-posts {
-  for tag in post.at("tags", default: ()) {
-    if tag not in all-tags {
-      all-tags.push(tag)
-    }
-  }
-}
 
 #html.div(class: "homepage-root", {
   // Full-viewport interactive 3D Tensor-Octahedron Hero stage (pure, zero overlay clutter)
@@ -91,13 +85,13 @@
             )
           })
 
-          if all-tags.len() > 0 {
+          if homepage-categories.len() > 0 {
             html.elem(
               "div",
               attrs: (
                 class: "posts-filter-tabs",
                 role: "group",
-                "aria-label": "按主题筛选",
+                "aria-label": "按分类筛选",
               ),
               {
                 html.elem(
@@ -105,22 +99,22 @@
                   attrs: (
                     type: "button",
                     class: "filter-tab is-active",
-                    "data-filter-tag": "",
+                    "data-filter-category": "",
                     "aria-pressed": "true",
                   ),
-                  "全部",
+                  "All",
                 )
 
-                for tag in all-tags {
+                for cat in homepage-categories {
                   html.elem(
                     "button",
                     attrs: (
                       type: "button",
                       class: "filter-tab",
-                      "data-filter-tag": tag,
+                      "data-filter-category": cat,
                       "aria-pressed": "false",
                     ),
-                    tag,
+                    cat,
                   )
                 }
               },
@@ -135,6 +129,15 @@
             for post in visible-posts {
               render-post-row(post)
             }
+            html.elem(
+              "div",
+              attrs: (
+                class: "post-row-empty",
+                id: "posts-empty-state",
+                hidden: "",
+              ),
+              "该分类下暂无文章",
+            )
           })
         }
 

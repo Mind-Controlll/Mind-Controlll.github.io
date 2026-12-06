@@ -3,6 +3,7 @@
   title: "CS50x Week 1 · C",
   description: "C 语言基础：编译器、条件与循环、数据类型、运算符与 Problem Set 1 题解。",
   date: datetime(year: 2026, month: 6, day: 19),
+  category: "CS Courses",
   tags: ("CS50x",),
 )
 

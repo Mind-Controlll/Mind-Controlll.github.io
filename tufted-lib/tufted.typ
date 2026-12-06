@@ -38,6 +38,7 @@
   description: "",
   lang: "zh",
   date: none,
+  category: none,
   tags: (),
   extra-info: none,
   website-title: "",

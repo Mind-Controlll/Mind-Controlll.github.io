@@ -31,7 +31,8 @@
   title: "文章标题",
   description: "简洁的纯文本摘要（勿放 Markdown 反引号，会直接用于 SEO 与列表预览）。",
   date: datetime(year: 2026, month: 7, day: 30),
-  tags: ("CS50x",),
+  category: "CS Courses", // 首页大类：CS Courses / Math & Science / Self-Study / Graphics & Sim / Tooling & Site / Projects & Notes
+  tags: ("CS50x",),       // 单篇具体标签，仍展示在文章行右侧
   js-scripts: ("/assets/custom-script.js",), // 可选：仅当前页面额外加载的脚本
 )
 ```

@@ -673,6 +673,10 @@ a.post-row-title:hover {
 	font-size: 0.95rem;
 }
 
+.post-row-empty[hidden] {
+	display: none;
+}
+
 .archive-footer-row {
 	margin-top: 1.5rem;
 	display: flex;

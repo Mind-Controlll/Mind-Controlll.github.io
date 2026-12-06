@@ -3,6 +3,7 @@
   title: "C++ 01 · 变量和输出",
   description: "变量定义与初始化、命名规则、基本数据类型及 iostream（cout/cin/endl）。",
   date: datetime(year: 2026, month: 5, day: 26),
+  category: "Self-Study",
   tags: ("C++",),
 )
 

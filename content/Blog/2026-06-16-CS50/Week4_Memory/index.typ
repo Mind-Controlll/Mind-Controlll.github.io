@@ -3,6 +3,7 @@
   title: "CS50x Week 4 · Memory",
   description: "十六进制与地址、指针运算、真实字符串 char *、动态内存分配（malloc/free/Valgrind）、栈与堆、二进制文件 I/O 与 Problem Set 4 题解。",
   date: datetime(year: 2026, month: 7, day: 30),
+  category: "CS Courses",
   tags: ("CS50x",),
 )
 

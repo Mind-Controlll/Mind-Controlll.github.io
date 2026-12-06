@@ -3,6 +3,7 @@
   title: "CS50x Week 3 · Algorithms",
   description: "搜索算法、渐近复杂度（Big O / Omega / Theta）、自定义结构体、排序与递归，以及 Problem Set 3 题解。",
   date: datetime(year: 2026, month: 7, day: 26),
+  category: "CS Courses",
   tags: ("CS50x",),
 )
 

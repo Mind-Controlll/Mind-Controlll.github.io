@@ -3,6 +3,7 @@
   title: "Harvard CS50X 公开课",
   description: "哈佛计算机科学通识课总览与每周笔记目录。",
   date: datetime(year: 2026, month: 6, day: 16),
+  category: "CS Courses",
   tags: ("CS50x",),
 )
 

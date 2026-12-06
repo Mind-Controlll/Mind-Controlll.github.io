@@ -3,6 +3,7 @@
   title: "从零开始搭建这个博客",
   description: "记录我把个人简介、GitHub Pages 和构建脚本串起来的第一天。",
   date: datetime(year: 2026, month: 5, day: 16),
+  category: "Tooling & Site",
   tags: ("建站",),
 )
 

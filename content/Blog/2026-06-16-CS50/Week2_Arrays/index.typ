@@ -3,6 +3,7 @@
   title: "CS50x Week 2 · Arrays",
   description: "编译四阶段、调试工具、内存与数组、字符串底层表示、命令行参数与 Problem Set 2 题解。",
   date: datetime(year: 2026, month: 7, day: 22),
+  category: "CS Courses",
   tags: ("CS50x",),
 )
 
